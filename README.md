@@ -11,17 +11,21 @@ the mug's own voice, tightness, and clean everyday humour.
 
 ## Approach
 
-`main.py` holds a pool of candidate lines across several angles (the mug as
-abandoned coworker, union rep, jealous partner of the water bottle, witness
-to tired behaviour, and the physical life of being lifted, tilted and peered
-into). Strained coffee puns are included only as controls that must lose —
-the judge brief says a note slipped across the desk beats wordplay.
+`main.py` holds a pool of candidate lines across angles only this mug can
+speak from: its physical fate if it stays empty (filled with pens, borrowed
+for soup, demoted to a loose-change jar), the slogan printed on it turning
+into a lie, secrets it witnessed from the desk, relationship drama with its
+drinker, envy of desk objects that did get topped up today, and deadpan
+ultimatums. An earlier angle — the tired drinker and a generic office
+consequence — ranked far outside the paid places in round 2, so it was
+abandoned rather than polished; strained coffee puns are excluded entirely,
+since the judge brief says a note slipped across the desk beats wordplay.
 
 Each candidate is scored against the five judge criteria in the brief's own
 order, then a full pairwise round-robin picks the winner. The winning line
-stacks two levers: a mug-specific recognisable detail (being lifted twice by
-a drinker hoping it refilled itself) and real office stakes landing on the
-last word.
+front-loads the premise (3pm, empty, refill me), then threatens the one
+refill a mug actually fears — being filled with pens — with the payoff
+landing on the last word: "organizing".
 
 A validation gate mirrors the sealed scorer — one line, UTF-8, 1–160
 characters — before the winner is written to

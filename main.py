@@ -4,28 +4,38 @@
 The output is a single text message, at most 160 characters, written in the
 first person by an empty desk mug begging its drinker for a 3 PM refill.
 
-How the line was chosen
------------------------
+Why this pool replaced the previous one
+---------------------------------------
+The first submitted line (the mug being lifted twice, ending on an office
+yawn joke) ranked 1106 of 1467 in round 2, far outside the 5 paid places.
+That angle was the obvious one: tired human, generic office consequence.
+This pool deliberately abandons it -- no lifted/tilted mug, no yawn, no
+reply-all, and none of the strained coffee puns ("drained", "a latte",
+"espresso yourself") the brief devalues.
+
+The new angles are things only this mug can say or fear:
+  * its physical fate if it stays empty (filled with pens, borrowed for
+    soup, demoted to a loose-change jar);
+  * the slogan printed on it turning into a lie;
+  * secrets it witnessed from the desk (the email typed, deleted, then
+    typed angrier; the decaf nobody confessed to);
+  * relationship drama (downgraded to "just coworkers", called by a full
+    name, replaced by the water bottle or the new intern);
+  * envy of the other desk objects that did get topped up today (phone,
+    laptop, stapler, office plant);
+  * deadpan ultimatums and texting-native threats (the group chat, a
+    calendar invite that becomes a meeting if declined).
+
 The judge brief weighs, most important first:
   1. It clearly IS that message: empty mug, 3 PM, asking for a refill.
   2. A comedic twist that pays off by the last word.
   3. The mug's own distinct voice, not a generic coffee joke.
   4. Every word earns its place inside the 160-character cap.
   5. Clean, everyday, recognisable slow-afternoon-at-a-desk humour.
-It also warns that a note slipped across the desk beats strained wordplay,
-so the pool below deliberately kills the first three ideas anyone writes
-("I'm drained", "espresso yourself", "thanks a latte") and keeps only
-deadpan, concrete desk scenes.
 
-Two comedy levers from winner analysis are stacked in the strongest lines:
-personification with real stakes (the mug is not just talking, something
-goes wrong if it stays empty) and a specific recognisable detail (being
-lifted and peered into by a drinker hoping it refilled itself, the desk
-ring, the cold dregs, reply-all). The funniest word must land last.
-
-This program scores every candidate against the five judge criteria,
-runs a full pairwise tournament in the judge's own criterion order, and
-writes the winner to $MAKEFUN_OUTPUT_DIR/entry.txt (falling back to
+This program scores every candidate against those five criteria, runs a
+full pairwise tournament in the judge's own criterion order, and writes
+the winner to $MAKEFUN_OUTPUT_DIR/entry.txt (falling back to
 /output/entry.txt). A validation gate re-checks the winner before writing:
 one line, UTF-8, 1-160 characters, not only whitespace.
 """
@@ -38,83 +48,96 @@ from itertools import combinations
 MAX_CHARS = 160
 
 # ---------------------------------------------------------------------------
-# Candidate pool. Angles tried: the mug as abandoned coworker, union rep,
-# jealous partner of the water bottle, gossip among kitchen mugs, witness
-# to tired behaviour (nodding through meetings, rereading one sentence,
-# typing the password wrong), and the physical life of a mug (lifted,
-# tilted, peered into, cold dregs, ring stain, handle, coaster).
+# Candidate pool, grouped by angle. Every line front-loads the premise
+# (3pm + empty + refill me) so criterion 1 is settled in the first read,
+# then spends its remaining words on one specific image whose funniest
+# word lands last.
 # ---------------------------------------------------------------------------
 CANDIDATES = [
-    # Mug-specific physical behaviour + office stakes, payoff last.
-    "It's 3pm, I'm empty, and you've lifted me twice hoping I'd refill "
-    "myself. Refill me before your yawn hits reply-all.",
-    "You've lifted me three times hoping coffee respawns. It's 3pm, I'm "
-    "empty — refill me before someone offers you decaf.",
-    "It's 3pm and I'm empty. You've peered into me twice for answers; "
-    "refill me and we'll both call it productivity.",
-    "I'm empty, it's 3pm: refill me or that ring stain on your desk "
-    "gets a sequel.",
-    "You've tilted me twice since 2:30 like the last sip was hiding. "
-    "It's 3pm, I'm empty, refill me.",
-    "It's 3pm, I'm down to cold dregs, and you've lifted me twice "
-    "hoping for a miracle. Refill me before the 4pm meeting.",
-    # The mug as coworker / authority / grievance.
-    "It's 3pm and I'm empty. Consider this my third written warning: "
-    "refill me or I'm filing a grievance with HR.",
-    "Refill me. It's 3pm, I'm empty, and I'm one yawn away from "
-    "cc'ing your boss.",
-    "It's 3pm, I'm empty, and the intern's mug is full. Refill me "
-    "before I start networking.",
-    "I'm empty and it's 3pm: refill me or I tell the kitchen mugs "
-    "you microwave fish.",
-    # The mug as witness to tired behaviour.
-    "Refill me: it's 3pm, I'm empty, and you're one yawn from "
-    "hitting reply-all.",
-    "Refill me. It's 3pm, I'm empty, and you just nodded through a "
-    "meeting you didn't hear.",
-    "It's 3pm, I'm empty, and you've reread the same sentence three "
-    "times. Refill me before the spreadsheet notices.",
-    "It's 3pm, I'm empty, and you just called the spreadsheet "
-    "'buddy.' Refill me before you start naming the printer.",
-    "It's 3pm, I'm empty, and you've typed your password wrong "
-    "twice. Refill me before IT locks you out.",
-    "Refill me at 3. I'm empty, and your keyboard has started "
-    "finishing your sentences with zzzz.",
-    "It's 3pm, I'm empty, and you're rereading the same email for "
-    "the third time. Neither of us is getting sharper unfilled.",
-    # Jealousy / betrayal / future self.
-    "I saw you drink water at 3pm while I sat here empty. Refill me "
-    "before this becomes a wellness journey.",
-    "Refill me. It's 3pm, I'm empty, and your 4pm self is already "
-    "disappointed in you.",
-    "It's 3pm, I'm empty, and you've been holding my handle for ten "
-    "minutes like I'm emotional support.",
-    # Deliberately weaker controls: generic coffee jokes and plain pleas.
-    # They must lose; if one ever wins, the scoring is broken.
-    "I'm empty and it's 3pm, please refill me, I'm feeling drained.",
-    "Espresso yourself: it's 3pm, I'm empty, refill me a latte.",
+    # The mug's physical fate if it stays empty: the wrong refill.
+    "It's 3pm and I'm empty. Refill me before someone fills me with "
+    "pens and calls it organizing.",
+    "It's 3pm, I'm empty. Refill me before I become the desk's "
+    "loose-change jar.",
+    "Refill me before a coworker borrows me for soup. It's 3pm, I'm "
+    "empty, and I have standards.",
+    "It's 3pm, I'm empty. Refill me or I accept my fate as a pen "
+    "holder.",
+    # The slogan printed on the mug turning into a lie.
+    "Refill me: it's 3pm, I'm empty, and 'World's Best Boss' printed "
+    "on me is starting to feel like perjury.",
+    "It's 3pm, I'm empty. Refill me or I turn my 'You Got This' side "
+    "toward the wall.",
+    # Secrets the mug witnessed from the desk.
+    "It's 3pm, I'm empty. Refill me and I'll forget the email you "
+    "typed, deleted, then typed angrier.",
+    "It's 3pm, I'm empty. Refill me or I tell everyone you've been "
+    "drinking decaf since Tuesday.",
+    "It's 3pm, I'm empty. Refill me or I describe your posture to "
+    "the group chat.",
+    # Relationship drama with its drinker.
+    "You check your phone every minute and me never. It's 3pm, I'm "
+    "empty — refill me or we're just coworkers.",
+    "It's 3pm, I'm empty. Refill me or I start calling you by your "
+    "full name.",
+    "Refill me or I let the new intern adopt me. It's 3pm, I'm "
+    "empty, and they still believe in mornings.",
+    "It's 3pm, I'm empty, and your water bottle has been smug all "
+    "afternoon. Refill me and restore order.",
+    "Three sips ago you called me essential. It's 3pm, I'm empty — "
+    "refill me or update my job title.",
+    # Envy of desk objects that did get topped up today.
+    "Your phone is charging, your laptop is charging, it's 3pm and "
+    "I'm empty. Refill me — I'm the only one here with feelings.",
+    "Even the stapler got refilled this week. It's 3pm, I'm empty — "
+    "refill me before I start envying office supplies.",
+    "The office plant got watered today. It's 3pm, I'm empty — "
+    "refill me before I start envying a fern.",
+    # Deadpan ultimatums, texting-native and office-native.
+    "You left me on read at 2:47. It's 3pm, I'm empty — refill me "
+    "or this goes to the group chat.",
+    "I've booked 3pm in your calendar: refill me, I'm empty. "
+    "Decline it and it becomes a meeting.",
+    "It's 3pm, I'm empty. Refill me — I'm your only action item "
+    "with a handle.",
+    "You've been venting at me all day. It's 3pm, I'm empty — "
+    "refill me; therapy isn't free.",
+    "It's 3pm, I'm empty, and you're negotiating with a vending "
+    "machine. Refill me, we have history.",
+    # Deliberately weaker controls: plain pleas with no twist. They must
+    # lose; if one ever wins, the scoring is broken.
     "Please refill me, it is 3pm and I am an empty mug on your desk.",
     "Coffee now. It's 3pm. I'm empty. You know what to do.",
 ]
 
-# Words that can only be said by (or about) this mug's physical life.
+# Things only this mug's physical life can supply: its fate, its printed
+# slogan, its handle, what gets put inside it.
 MUG_SPECIFIC = (
-    "lifted", "tilted", "peered", "dregs", "ring stain", "handle",
-    "coaster", "desk", "kitchen mugs", "sat here", "inside me",
-    "refill myself", "respawns", "last sip",
+    "pens", "fills me", "pen holder", "loose-change", "soup",
+    "printed on me", "side toward", "handle", "water bottle",
+    "adopt me", "job title", "sips ago",
 )
-# Recognisable slow-afternoon office details.
-OFFICE_EVERYDAY = (
-    "reply-all", "meeting", "spreadsheet", "keyboard", "password",
-    "boss", "hr", "intern", "email", "sentence", "printer", "yawn",
-    "cc'ing", "microwave fish", "decaf", "water", "4pm",
+# Recognisable slow-afternoon desk details.
+DESK_EVERYDAY = (
+    "organizing", "pens", "desk", "coworker", "boss", "email",
+    "group chat", "phone", "intern", "stapler", "office supplies",
+    "office plant", "calendar", "meeting", "action item", "posture",
+    "vending machine", "decaf", "charging", "laptop", "coworkers",
 )
 # Last words that pay the joke off instead of trailing away.
 PAYOFF_LAST_WORDS = {
-    "reply-all", "decaf", "productivity", "sequel", "hr", "boss",
-    "networking", "fish", "hear", "notices", "printer", "out",
-    "zzzz", "journey", "you", "support", "unfilled",
+    "organizing", "jar", "standards", "holder", "perjury", "wall",
+    "angrier", "tuesday", "chat", "coworkers", "name", "mornings",
+    "order", "title", "feelings", "supplies", "fern", "meeting",
+    "handle", "free", "history",
 }
+# Setup details the payoff re-reads (the hidden clue in the first half).
+SETUP_DETAILS = (
+    "pens", "loose-change", "soup", "printed on me", "you got this",
+    "typed", "decaf", "posture", "phone", "full name", "intern",
+    "water bottle", "essential", "charging", "stapler", "plant",
+    "on read", "calendar", "action item", "venting", "vending",
+)
 # Strained wordplay the brief explicitly devalues.
 STRAINED_PUNS = ("drained", "espresso yourself", "a latte", "brew-tiful",
                  "mug-nificent", "depresso")
@@ -131,15 +154,16 @@ def score_clarity(text):
     """Criterion 1: empty mug + 3 PM + refill request, first person."""
     low = text.lower()
     score = 0.0
-    if "empty" in low or "dregs" in low:
+    if "empty" in low:
         score += 4.0
-    if "3pm" in low or "at 3" in low:
+    if "3pm" in low:
         score += 3.0
     if "refill me" in low:
         score += 3.0
     elif "refill" in low or "coffee now" in low:
         score += 1.5
-    if re.search(r"\b(i'm|i am|i saw|i tell|i'm filing)\b", low):
+    if re.search(r"\b(i'm|i am|i turn|i tell|i describe|i start|i let|"
+                 r"i've|i become|i accept)\b", low):
         score += 1.0
     return score  # max 11
 
@@ -150,13 +174,13 @@ def score_twist(text):
     score = 0.0
     if last_word(text) in PAYOFF_LAST_WORDS:
         score += 4.0
-    # A second beat: consequence or escalation after the setup.
-    if any(marker in low for marker in ("before", " or ", "gets a",
-                                        "already", "started", "becomes")):
+    # A second beat: consequence, bargain or escalation after the setup.
+    if any(marker in low for marker in ("before", " or ", "and i'll",
+                                        "decline", "becomes",
+                                        "starting to feel")):
         score += 3.0
-    # Setup detail that the payoff re-reads (hidden clue in the setup).
-    if any(detail in low for detail in ("lifted", "tilted", "peered",
-                                         "twice", "three times", "yawn")):
+    # A specific setup detail that the payoff re-reads.
+    if any(detail in low for detail in SETUP_DETAILS):
         score += 2.0
     if any(pun in low for pun in STRAINED_PUNS):
         score -= 4.0
@@ -169,10 +193,12 @@ def score_voice(text):
     score = 0.0
     hits = sum(1 for detail in MUG_SPECIFIC if detail in low)
     score += min(hits, 3) * 2.0
-    # A stance only this mug would take: warning, threat, jealousy, plea.
-    if any(stance in low for stance in ("warning", "or i tell", "or that",
-                                         "i saw you", "consider this",
-                                         "before i start", "cc'ing")):
+    # A stance only this mug would take: fearing its fate, blackmailing
+    # with a witnessed secret, or downgrading the relationship.
+    if any(stance in low for stance in ("before someone", "before i",
+                                        "or i ", "i'll forget",
+                                        "or we're", "i turn",
+                                        "i've booked", "adopt me")):
         score += 2.0
     if any(pun in low for pun in STRAINED_PUNS):
         score -= 3.0
@@ -195,9 +221,7 @@ def score_tightness(text):
         score = 2.0
     else:
         score = 0.0
-    # Repeated content words usually signal filler (the deliberate
-    # "refill myself / refill me" callback is the one exception, and it
-    # is short enough to survive the small penalty).
+    # Repeated content words usually signal filler.
     words = [w for w in re.findall(r"[a-z']+", text.lower())
              if w not in ("i'm", "it's", "the", "a", "and", "you", "me")]
     repeats = len(words) - len(set(words))
@@ -209,14 +233,10 @@ def score_everyday(text):
     """Criterion 5: clean, everyday, recognisable desk humour."""
     low = text.lower()
     score = 0.0
-    hits = sum(1 for detail in OFFICE_EVERYDAY if detail in low)
+    hits = sum(1 for detail in DESK_EVERYDAY if detail in low)
     score += min(hits, 3) * 1.5
     if not any(word in low for word in PROFANITY):
         score += 1.5
-    # Niche jargon (gaming slang) is not recognisable to *anyone* who
-    # has had a slow afternoon at a desk, so it costs everyday points.
-    if any(word in low for word in ("respawn", "npc", "loot", "quest")):
-        score -= 1.5
     return score  # max 6
 
 
@@ -280,8 +300,8 @@ def main():
     ranked, wins = tournament(pool)
     winner = validate(ranked[0])
 
-    # Sanity: the generic controls must never win the tournament.
-    assert "drained" not in winner and "latte" not in winner
+    # Sanity: no strained coffee pun may ever win the tournament.
+    assert not any(pun in winner.lower() for pun in STRAINED_PUNS)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
